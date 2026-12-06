@@ -1,1 +1,0 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/__tests__/aetheris.test.ts","./src/components/commandpalette.tsx","./src/components/headerbar.tsx","./src/components/threeorb.tsx","./src/lib/noiseengine.ts","./src/lib/storage.ts","./src/lib/sync.ts","./src/views/kanbanview.tsx","./src/views/scratchpadview.tsx","./src/views/timerview.tsx"],"version":"5.9.3"}
