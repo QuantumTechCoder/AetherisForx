@@ -23,7 +23,7 @@ export function HeaderBar({
     <header className="header-bar">
       <div className="brand">
         <span className="brand-dot" />
-        <span>AETHERIS</span>
+        <span>AETHERISFORX</span>
       </div>
 
       <nav className="nav-tabs" aria-label="Primary views">

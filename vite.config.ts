@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Aetheris — Daily Command Center',
-        short_name: 'Aetheris',
+        name: 'AetherisForx — Daily Command Center',
+        short_name: 'AetherisForx',
         description: 'Minimalist, offline-first daily scratchpad, micro-kanban, and deep work timer.',
         theme_color: '#000000',
         background_color: '#000000',

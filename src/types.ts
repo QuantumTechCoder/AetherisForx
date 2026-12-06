@@ -26,7 +26,7 @@ export interface AppSettings {
   breakMinutes: number;
 }
 
-export interface AetherisBackup {
+export interface AetherisForxBackup {
   version: 1;
   exportedAt: number;
   notes: Record<string, DailyNote>;

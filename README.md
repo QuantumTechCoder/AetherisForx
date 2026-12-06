@@ -1,6 +1,6 @@
 <div align="center">
 
-# AETHERIS
+# AETHERISFORX
 
 **A minimalist, keyboard-first daily command center.**  
 100% client-side. Offline-ready PWA. Zero-bloat Geist monochrome UI.
@@ -17,7 +17,7 @@
 
 ## Overview
 
-**Aetheris** replaces bloated productivity suites with a single-screen, distraction-free workspace designed to feel like a native OS utility. Everything lives locally in IndexedDB with zero servers, zero accounts, and sub-100 KB core bundle weight.
+**AetherisForx** replaces bloated productivity suites with a single-screen, distraction-free workspace designed to feel like a native OS utility. Everything lives locally in IndexedDB with zero servers, zero accounts, and sub-100 KB core bundle weight.
 
 Press `Cmd / Ctrl + K` at any time to switch views, toggle Dark/Light monochrome themes, switch between 3D Ambient and 2D Eco Mode, or sync your data to a local `.json` file.
 
@@ -70,8 +70,8 @@ Press `Cmd / Ctrl + K` at any time to switch views, toggle Dark/Light monochrome
 ## Quick Start
 
 ```bash
-git clone https://github.com/QuantumTechCoder/Aetheris.git
-cd Aetheris
+git clone https://github.com/QuantumTechCoder/AetherisForx.git
+cd AetherisForx
 npm install
 npm run dev
 ```

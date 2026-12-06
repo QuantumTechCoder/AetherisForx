@@ -7,7 +7,7 @@ import {
   saveSyncHandle,
   saveTasks,
 } from './storage';
-import type { AetherisBackup } from '../types';
+import type { AetherisForxBackup } from '../types';
 
 export function supportsFileSystemAccess(): boolean {
   return (
@@ -17,7 +17,7 @@ export function supportsFileSystemAccess(): boolean {
   );
 }
 
-export async function buildBackup(): Promise<AetherisBackup> {
+export async function buildBackup(): Promise<AetherisForxBackup> {
   const [notes, tasks, settings] = await Promise.all([
     loadAllNotes(),
     loadTasks(),
@@ -32,13 +32,13 @@ export async function buildBackup(): Promise<AetherisBackup> {
   };
 }
 
-export async function restoreBackup(raw: unknown): Promise<AetherisBackup> {
+export async function restoreBackup(raw: unknown): Promise<AetherisForxBackup> {
   if (!raw || typeof raw !== 'object') {
     throw new Error('Invalid backup file format.');
   }
-  const data = raw as Partial<AetherisBackup>;
+  const data = raw as Partial<AetherisForxBackup>;
   if (data.version !== 1 || !data.notes || !Array.isArray(data.tasks) || !data.settings) {
-    throw new Error('Unsupported or corrupted Aetheris backup.');
+    throw new Error('Unsupported or corrupted AetherisForx backup.');
   }
 
   await Promise.all([
@@ -47,7 +47,7 @@ export async function restoreBackup(raw: unknown): Promise<AetherisBackup> {
     saveSettings(data.settings),
   ]);
 
-  return data as AetherisBackup;
+  return data as AetherisForxBackup;
 }
 
 export async function downloadJsonBackup(): Promise<void> {
@@ -59,7 +59,7 @@ export async function downloadJsonBackup(): Promise<void> {
   const a = document.createElement('a');
   const dateStr = new Date().toISOString().slice(0, 10);
   a.href = url;
-  a.download = `aetheris-backup-${dateStr}.json`;
+  a.download = `aetherisforx-backup-${dateStr}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -70,10 +70,10 @@ export async function linkSaveFile(): Promise<FileSystemFileHandle | null> {
     showSaveFilePicker: (opts?: unknown) => Promise<FileSystemFileHandle>;
   };
   const handle = await win.showSaveFilePicker({
-    suggestedName: 'aetheris-sync.json',
+    suggestedName: 'aetherisforx-sync.json',
     types: [
       {
-        description: 'Aetheris JSON Backup',
+        description: 'AetherisForx JSON Backup',
         accept: { 'application/json': ['.json'] },
       },
     ],
@@ -84,7 +84,7 @@ export async function linkSaveFile(): Promise<FileSystemFileHandle | null> {
 }
 
 export async function openAndImportSyncFile(): Promise<{
-  backup: AetherisBackup;
+  backup: AetherisForxBackup;
   handle: FileSystemFileHandle | null;
 }> {
   if (supportsFileSystemAccess()) {

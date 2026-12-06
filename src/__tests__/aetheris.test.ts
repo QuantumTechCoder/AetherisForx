@@ -5,14 +5,14 @@ import { buildBackup, restoreBackup } from '../lib/sync';
 import { deleteTaskById, moveTaskColumn } from '../views/KanbanView';
 import type { KanbanTask } from '../types';
 
-describe('Aetheris core logic', () => {
+describe('AetherisForx core logic', () => {
   it('formats today date key as YYYY-MM-DD', () => {
     const key = getTodayDateKey(new Date(2026, 11, 6));
     expect(key).toBe('2026-12-06');
   });
 
   it('saves, loads, exports, and restores notes and tasks', async () => {
-    await saveNote('2026-12-06', '# Daily Plan\n- Ship Aetheris');
+    await saveNote('2026-12-06', '# Daily Plan\n- Ship AetherisForx');
     const tasks: KanbanTask[] = [
       { id: '1', title: 'Write tests', column: 'today', createdAt: 1, order: 1 },
     ];
@@ -20,7 +20,7 @@ describe('Aetheris core logic', () => {
 
     const backup = await buildBackup();
     expect(backup.version).toBe(1);
-    expect(backup.notes['2026-12-06'].content).toContain('Ship Aetheris');
+    expect(backup.notes['2026-12-06'].content).toContain('Ship AetherisForx');
     expect(backup.tasks).toHaveLength(1);
 
     await saveNote('2026-12-06', 'overwritten');
@@ -28,7 +28,7 @@ describe('Aetheris core logic', () => {
 
     const restoredNote = await loadNote('2026-12-06');
     const restoredTasks = await loadTasks();
-    expect(restoredNote.content).toContain('Ship Aetheris');
+    expect(restoredNote.content).toContain('Ship AetherisForx');
     expect(restoredTasks[0].title).toBe('Write tests');
   });
 

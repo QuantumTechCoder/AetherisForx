@@ -19,7 +19,7 @@ let idbStore: UseStore | undefined;
 function getStore(): UseStore | null {
   if (!hasIDB) return null;
   if (!idbStore) {
-    idbStore = createStore('aetheris-db', 'aetheris-store');
+    idbStore = createStore('aetherisforx-db', 'aetherisforx-store');
   }
   return idbStore;
 }
